@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1440" />
+<title>Norito — UI/UX Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  const TWEAKS = /*EDITMODE-BEGIN*/{
+    "accent": "#FF4500"
+  }/*EDITMODE-END*/;
+</script>
+<style>
+  :root{
+    --accent: #FF4500;
+    --accent-deep: #8a1e00;
+    --ink: #0b0b0b;
+    --paper: #f2ece1;
+    --paper-warm: #ebe2d2;
+    --white: #ffffff;
+    --mut: rgba(255,255,255,.68);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--ink);color:var(--ink);font-family:'Archivo',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  body{min-width:1440px}
+
+  /* ===================== TOP BAR ===================== */
+  .topbar{
+    position:relative;z-index:5;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 44px;color:#fff;
+    background:var(--accent);
+    font-size:13px;letter-spacing:.02em;
+  }
+  .topbar .left{display:flex;align-items:center;gap:10px;font-weight:500}
+  .topbar .dot{width:8px;height:8px;border-radius:50%;background:#fff}
+  .topbar .nav{display:flex;gap:28px;font-weight:500}
+  .topbar .nav a{opacity:.85;transition:opacity .2s}
+  .topbar .nav a:hover{opacity:1}
+  .topbar .right{display:flex;align-items:center;gap:18px;font-weight:500}
+  .topbar .time{font-family:'JetBrains Mono',monospace;opacity:.8}
+
+  /* ===================== HERO ===================== */
+  .hero{
+    position:relative;
+    background:var(--accent);
+    color:#fff;
+    padding:60px 44px 0;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap:40px;
+    align-items:start;
+    min-height: 760px;
+  }
+  .hero-head{
+    font-family:'Archivo',sans-serif;
+    font-weight:800;
+    font-size:86px;
+    line-height:.96;
+    letter-spacing:-.025em;
+    max-width: 640px;
+  }
+  .hero-head em{
+    font-style:italic;
+    font-family:'Archivo',sans-serif;
+    font-weight:500;
+  }
+  .hero-head .thin{
+    font-weight:300;
+    letter-spacing:-.03em;
+  }
+  .hero-right{
+    position:relative;
+    height:100%;
+    min-height:620px;
+  }
+  .hero-photo{
+    position:absolute;
+    right:-20px;
+    top:-20px;
+    width:560px;
+    height:720px;
+    overflow:hidden;
+    border-radius:4px;
+  }
+  .hero-photo img{
+    width:100%;height:100%;object-fit:cover;object-position:center 20%;
+    filter: saturate(1.2) contrast(1.1);
+    mix-blend-mode: multiply;
+  }
+  .silhouette{
+    position:absolute;
+    right:-20px;
+    top:-20px;
+    width:520px;
+    height:680px;
+  }
+  /* abstract silhouette: layered soft shapes on deeper red */
+  .silhouette .blob{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(60% 45% at 52% 28%, #3a0a00 0%, rgba(58,10,0,0) 62%),
+      radial-gradient(38% 60% at 58% 58%, #5c1200 0%, rgba(92,18,0,0) 70%),
+      radial-gradient(70% 70% at 50% 100%, #2a0700 0%, rgba(42,7,0,0) 60%);
+    filter:saturate(1.1);
+  }
+  .silhouette .head{
+    position:absolute;
+    left:50%;top:6%;
+    width:280px;height:360px;
+    transform:translateX(-52%);
+    background:#2a0700;
+    border-radius:52% 48% 46% 54% / 62% 58% 42% 38%;
+    box-shadow: inset -30px -40px 60px rgba(0,0,0,.45), inset 20px 30px 50px rgba(255,110,60,.18);
+  }
+  .silhouette .neck{
+    position:absolute;
+    left:50%;top:54%;
+    width:170px;height:220px;
+    transform:translateX(-50%);
+    background:#1f0500;
+    border-radius:48% 52% 8% 8% / 30% 30% 6% 6%;
+    box-shadow: inset -20px 10px 40px rgba(0,0,0,.5);
+  }
+  .silhouette .shades{
+    position:absolute;
+    left:50%;top:26%;
+    width:220px;height:58px;
+    transform:translate(-50%,-50%);
+    background: linear-gradient(90deg, #0a0a0a 0%, #1a1a1a 48%, #0a0a0a 100%);
+    border-radius:40px 6px 40px 6px;
+    box-shadow: 0 2px 0 rgba(0,0,0,.4), inset 0 2px 0 rgba(255,255,255,.06);
+  }
+  .silhouette .shades::before,
+  .silhouette .shades::after{
+    content:"";position:absolute;top:8px;width:82px;height:42px;border-radius:40% 10% 40% 10%;
+    background: radial-gradient(60% 70% at 30% 30%, #ff7a3d 0%, #c23100 55%, #3a0a00 100%);
+  }
+  .silhouette .shades::before{left:14px}
+  .silhouette .shades::after{right:14px;border-radius:10% 40% 10% 40%}
+
+  /* decorative squiggle across silhouette */
+  .squiggle{
+    position:absolute;
+    left:-40px;right:-40px;
+    bottom:120px;
+    height:180px;
+    pointer-events:none;
+  }
+
+  .hero-sub{
+    margin-top:40px;
+    max-width:360px;
+    font-family:'Inter',sans-serif;
+    font-size:15px;line-height:1.55;
+    color:rgba(255,255,255,.9);
+  }
+  .hero-cta{
+    margin-top:28px;
+    display:inline-flex;align-items:center;gap:14px;
+    background:#0b0b0b;color:#fff;
+    padding:14px 18px 14px 26px;
+    border-radius:100px;
+    font-family:'Archivo',sans-serif;font-weight:600;font-size:14px;
+    letter-spacing:.02em;
+  }
+  .hero-cta .arrow{
+    width:34px;height:34px;border-radius:50%;
+    background:#fff;color:#0b0b0b;
+    display:grid;place-items:center;font-size:14px;
+  }
+
+  .hero-meta{
+    position:absolute;right:44px;top:160px;
+    display:flex;flex-direction:column;align-items:flex-end;gap:6px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    color:rgba(255,255,255,.75);
+  }
+
+  /* ===================== GIANT TYPE STRIP ===================== */
+  .giant{
+    background:var(--accent);
+    color:#fff;
+    padding: 0 0 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .giant h2{
+    font-family:'Archivo Black',sans-serif;
+    font-size: 340px;
+    line-height:.82;
+    letter-spacing:-.055em;
+    text-align:center;
+    white-space:nowrap;
+    margin-left:-10px;
+  }
+  .giant .under{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    padding: 20px 44px 0;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:rgba(255,255,255,.75);
+  }
+
+  /* ===================== SECTION 2: DARK CARD ===================== */
+  .dark{
+    background:var(--ink);
+    padding:60px 44px 0;
+    color:#fff;
+  }
+  .dark-card{
+    background:#141414;
+    border-radius:36px;
+    padding:36px;
+    display:grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap:40px;
+    align-items:stretch;
+    border:1px solid rgba(255,255,255,.05);
+  }
+  .dc-head{
+    display:flex;align-items:center;justify-content:space-between;
+    grid-column:1 / -1;
+    margin-bottom:12px;
+  }
+  .dc-logo{
+    display:flex;align-items:center;gap:10px;
+    background:#1e1e1e;padding:8px 14px 8px 10px;border-radius:100px;
+    font-weight:600;font-size:14px;
+  }
+  .dc-logo .mark{
+    width:22px;height:22px;border-radius:50%;
+    background: conic-gradient(from 0deg, var(--accent), #ffb38a, var(--accent));
+  }
+  .dc-menu{
+    width:42px;height:42px;border-radius:50%;
+    background:#1e1e1e;
+    display:grid;place-items:center;
+  }
+  .dc-menu span{width:16px;height:2px;background:#fff;position:relative}
+  .dc-menu span::before,.dc-menu span::after{content:"";position:absolute;left:0;width:16px;height:2px;background:#fff}
+  .dc-menu span::before{top:-5px}
+  .dc-menu span::after{top:5px}
+
+  .dc-left{
+    display:flex;flex-direction:column;justify-content:space-between;
+    padding: 8px 6px 6px;
+  }
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;
+    background:#1e1e1e;
+    color:#fff;
+    padding:8px 14px;border-radius:100px;
+    font-size:12px;font-weight:500;
+    width:max-content;
+  }
+  .chip .pulse{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.18)}
+  .dc-title{
+    font-family:'Archivo',sans-serif;font-weight:800;
+    font-size:72px;line-height:.95;letter-spacing:-.02em;
+    margin-top:22px;
+  }
+  .dc-bottom{
+    margin-top:24px;
+    display:flex;align-items:center;gap:24px;
+  }
+  .dc-bio{
+    font-family:'Inter',sans-serif;font-size:14px;line-height:1.55;
+    color:rgba(255,255,255,.72);
+    max-width:260px;
+  }
+  .btn-orange{
+    display:inline-flex;align-items:center;gap:12px;
+    background:var(--accent);color:#0b0b0b;
+    padding:14px 18px 14px 24px;
+    border-radius:100px;
+    font-weight:600;font-size:14px;
+  }
+  .btn-orange .arrow{
+    width:30px;height:30px;border-radius:50%;
+    background:#0b0b0b;color:#fff;
+    display:grid;place-items:center;font-size:12px;
+  }
+
+  /* dark card right — real photo */
+  .dc-right{
+    position:relative;
+    background:
+      radial-gradient(80% 60% at 50% 20%, #2a2a2a 0%, #0f0f0f 70%);
+    border-radius:24px;
+    overflow:hidden;
+    min-height:520px;
+  }
+  .dc-photo{
+    position:absolute;inset:0;
+    width:100%;height:100%;object-fit:cover;object-position:center 25%;
+  }
+  .portrait{
+    position:absolute;inset:0;
+  }
+  .portrait .head2{
+    position:absolute;
+    left:50%;top:18%;
+    width:280px;height:340px;
+    transform:translateX(-50%);
+    background:#1a1a1a;
+    border-radius:48% 52% 46% 54% / 58% 54% 42% 42%;
+    box-shadow: inset -40px -30px 60px rgba(0,0,0,.6), inset 30px 20px 60px rgba(255,90,40,.1);
+  }
+  /* curly hair dots */
+  .portrait .hair{
+    position:absolute;
+    left:50%;top:8%;
+    width:360px;height:180px;
+    transform:translateX(-50%);
+  }
+  .portrait .hair i{
+    position:absolute;
+    width:46px;height:46px;border-radius:50%;
+    background:#0f0f0f;
+    box-shadow: inset -10px -8px 14px rgba(0,0,0,.6), inset 8px 6px 12px rgba(255,255,255,.03);
+  }
+  .portrait .body2{
+    position:absolute;
+    left:50%;bottom:-40px;
+    width:420px;height:320px;
+    transform:translateX(-50%);
+    background:#0a0a0a;
+    border-radius:40% 40% 0 0 / 20% 20% 0 0;
+    box-shadow: inset 0 20px 40px rgba(0,0,0,.6);
+  }
+  .portrait .shades2{
+    position:absolute;
+    left:50%;top:32%;
+    width:220px;height:52px;
+    transform:translate(-50%,-50%);
+    background:#060606;
+    border-radius:40px 8px 40px 8px;
+    box-shadow: 0 2px 0 rgba(0,0,0,.5);
+  }
+  .portrait .shades2::before,.portrait .shades2::after{
+    content:"";position:absolute;top:6px;width:86px;height:40px;border-radius:40% 10% 40% 10%;
+    background: radial-gradient(60% 70% at 30% 30%, #ff9b66 0%, #c23100 55%, #3a0a00 100%);
+  }
+  .portrait .shades2::before{left:10px}
+  .portrait .shades2::after{right:10px;border-radius:10% 40% 10% 40%}
+
+  /* floating label inside portrait */
+  .pf-chip{
+    position:absolute;left:28px;bottom:28px;
+    display:flex;align-items:center;gap:10px;
+    background:#1e1e1e;color:#fff;
+    padding:10px 16px;border-radius:100px;
+    font-size:12px;font-weight:500;
+  }
+
+  /* ===================== HUGE NAME ===================== */
+  .bigname{
+    background:var(--ink);color:#fff;
+    padding: 40px 0 60px;
+  }
+  .bigname h1{
+    font-family:'Archivo Black',sans-serif;
+    font-size: 360px;
+    line-height:.82;
+    letter-spacing:-.05em;
+    text-align:center;
+    margin-left:-10px;
+  }
+
+  /* ===================== SECTION 3: LIGHT EDITORIAL ===================== */
+  .light{
+    background:var(--paper);
+    color:var(--ink);
+    padding:70px 44px 40px;
+  }
+  .light-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr .6fr;
+    gap:40px;
+    align-items:start;
+  }
+  .hey{
+    font-family:'Inter',sans-serif;
+    font-size:18px;font-weight:500;
+    margin-bottom:14px;
+  }
+  .editorial{
+    font-family:'Archivo',sans-serif;
+    font-weight:900;
+    font-size:88px;line-height:.95;letter-spacing:-.035em;
+    text-transform:uppercase;
+  }
+  .editorial .it{
+    font-family:'Archivo',sans-serif;
+    font-style:italic;font-weight:500;
+    text-transform:none;
+    letter-spacing:-.02em;
+  }
+  .editorial .amp{
+    font-family:'Archivo',sans-serif;
+    font-weight:400;font-style:italic;
+    font-size:90px;
+  }
+  .pitch{
+    margin-top:28px;
+    max-width:360px;
+    font-family:'Inter',sans-serif;
+    font-size:15px;line-height:1.55;
+    color:#333;
+  }
+  .contact-cta{
+    margin-top:24px;
+    display:inline-flex;align-items:center;gap:12px;
+    background:#0b0b0b;color:#fff;
+    padding:12px 14px 12px 22px;border-radius:100px;
+    font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;
+  }
+  .contact-cta .arrow{
+    width:28px;height:28px;border-radius:50%;
+    background:var(--accent);color:#0b0b0b;
+    display:grid;place-items:center;font-size:12px;
+  }
+
+  /* photo placeholder middle column */
+  .ph-card{
+    background:var(--paper-warm);
+    border-radius:22px;
+    min-height:520px;
+    position:relative;
+    overflow:hidden;
+  }
+  .ph-photo{
+    position:absolute;inset:0;
+    width:100%;height:100%;object-fit:cover;object-position:center 20%;
+    filter: contrast(1.02) saturate(.95);
+  }
+  .ph-figure{
+    position:absolute;inset:0;
+  }
+  .ph-figure .head3{
+    position:absolute;
+    left:50%;top:22%;
+    width:220px;height:260px;
+    transform:translateX(-50%);
+    background:#c9a98a;
+    border-radius:48% 52% 46% 54% / 58% 54% 42% 42%;
+    box-shadow: inset -20px -20px 40px rgba(120,80,50,.4), inset 20px 10px 30px rgba(255,240,220,.3);
+  }
+  .ph-figure .hair3{
+    position:absolute;
+    left:50%;top:16%;
+    width:260px;height:150px;
+    transform:translateX(-50%);
+    background: #2c1a0f;
+    border-radius:50% 50% 40% 40% / 70% 70% 30% 30%;
+    box-shadow: inset -10px -6px 20px rgba(0,0,0,.4);
+  }
+  .ph-figure .glasses{
+    position:absolute;
+    left:50%;top:38%;
+    width:170px;height:44px;
+    transform:translate(-50%,-50%);
+  }
+  .ph-figure .glasses::before,
+  .ph-figure .glasses::after{
+    content:"";position:absolute;top:0;width:66px;height:44px;border:2.5px solid #2b1b12;border-radius:14px;background:rgba(255,255,255,.1)
+  }
+  .ph-figure .glasses::before{left:0}
+  .ph-figure .glasses::after{right:0}
+  .ph-figure .bridge{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:38px;height:2.5px;background:#2b1b12;
+  }
+  .ph-figure .jacket{
+    position:absolute;
+    left:50%;bottom:-30px;
+    width:380px;height:280px;
+    transform:translateX(-50%);
+    background:#b78a5c;
+    border-radius:30% 30% 0 0 / 18% 18% 0 0;
+    box-shadow: inset 0 20px 30px rgba(0,0,0,.2), inset 20px 0 30px rgba(0,0,0,.1), inset -20px 0 30px rgba(0,0,0,.1);
+  }
+  .ph-figure .jacket::before{
+    content:"";position:absolute;left:50%;top:20px;transform:translateX(-50%);
+    width:12px;height:220px;background:#8e6940;
+  }
+  .ph-figure .arms{
+    position:absolute;
+    left:50%;bottom:-10px;transform:translateX(-50%);
+    width:300px;height:120px;
+    background:#c9a98a;
+    border-radius:50% 50% 10% 10% / 70% 70% 10% 10%;
+    box-shadow: inset 0 -10px 20px rgba(120,80,50,.4);
+  }
+
+  .stats{
+    display:flex;flex-direction:column;gap:38px;
+    padding-top:16px;
+  }
+  .stat .num{
+    font-family:'Archivo',sans-serif;font-weight:800;
+    font-size:54px;line-height:1;letter-spacing:-.02em;
+  }
+  .stat .num sup{font-size:34px;font-weight:700;vertical-align:top;margin-left:2px}
+  .stat .lbl{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:.15em;text-transform:uppercase;
+    color:#555;margin-top:8px;
+  }
+  .stat + .stat{border-top:1px solid rgba(0,0,0,.12);padding-top:22px}
+
+  /* service strip */
+  .services{
+    margin-top:60px;
+    border-top:1px solid rgba(0,0,0,.14);
+    padding-top:28px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:40px;
+  }
+  .svc h4{
+    font-family:'Archivo',sans-serif;font-weight:800;
+    font-size:14px;letter-spacing:.1em;text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .svc p{
+    font-family:'Inter',sans-serif;font-size:13px;line-height:1.55;color:#555;
+  }
+
+  /* ===================== FOOTER ===================== */
+  footer{
+    background:var(--ink);color:#fff;
+    padding:60px 44px 40px;
+    display:grid;grid-template-columns: 2fr 1fr 1fr 1fr;gap:40px;
+    border-top:1px solid rgba(255,255,255,.06);
+  }
+  footer h5{
+    font-family:'Archivo',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:rgba(255,255,255,.55);margin-bottom:14px;font-weight:600;
+  }
+  footer .brand{
+    font-family:'Archivo Black',sans-serif;font-size:54px;letter-spacing:-.03em;line-height:.9;
+  }
+  footer .brand small{display:block;font-family:'Inter',sans-serif;font-weight:400;font-size:14px;letter-spacing:.02em;color:rgba(255,255,255,.6);margin-top:16px;max-width:340px;line-height:1.55}
+  footer ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-family:'Inter',sans-serif;font-size:14px;color:rgba(255,255,255,.85)}
+  footer .colophon{
+    grid-column:1 / -1;
+    display:flex;justify-content:space-between;align-items:center;
+    margin-top:50px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    color:rgba(255,255,255,.45);
+  }
+
+  /* ===================== TWEAKS PANEL ===================== */
+  #tweaks-panel{
+    position:fixed;right:20px;bottom:20px;z-index:999;
+    background:#0b0b0b;color:#fff;
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:16px;padding:18px 18px 16px;
+    font-family:'Inter',sans-serif;font-size:13px;
+    width:280px;
+    display:none;
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+  }
+  #tweaks-panel.open{display:block}
+  #tweaks-panel h6{font-family:'Archivo',sans-serif;font-weight:700;font-size:11px;letter-spacing:.15em;text-transform:uppercase;opacity:.6;margin-bottom:14px}
+  .swatches{display:flex;gap:10px;flex-wrap:wrap}
+  .sw{width:34px;height:34px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:transform .15s,border-color .15s}
+  .sw:hover{transform:scale(1.1)}
+  .sw.active{border-color:#fff}
+  .cp-row{display:flex;align-items:center;gap:10px;margin-top:14px}
+  .cp-row input[type=color]{width:34px;height:34px;border:none;background:none;cursor:pointer;border-radius:8px}
+  .cp-row code{font-family:'JetBrains Mono',monospace;font-size:12px;opacity:.7}
+</style>
+</head>
+<body>
+
+<!-- ============================ TOP BAR ============================ -->
+<header class="topbar">
+  <div class="left"><span class="dot"></span> Hi, I'm Norito</div>
+  <nav class="nav">
+    <a href="#">Trabalhos</a>
+    <a href="#">Sobre</a>
+    <a href="#">Serviços</a>
+    <a href="#">Contato</a>
+  </nav>
+  <div class="right">
+    <span class="time">SP · 14:32</span>
+    <span>PT / EN</span>
+  </div>
+</header>
+
+<!-- ============================ HERO ============================ -->
+<section class="hero" data-screen-label="01 Hero">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <h1 class="hero-head">
+        Vamos criar<br/>
+        <em>interfaces</em> que<br/>
+        contam<br/>
+        <span class="thin">sua história.</span>
+      </h1>
+      <p class="hero-sub">
+        Através da minha lente, transformo briefings difusos em produtos digitais com
+        propósito. UI/UX que conecta, inspira e deixa uma impressão duradoura — seja
+        um SaaS, um app mobile ou uma identidade digital completa.
+      </p>
+      <a class="hero-cta" href="#">Ver meus trabalhos <span class="arrow">→</span></a>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-photo" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=900&q=80&auto=format&fit=crop" alt=""/>
+      </div>
+      <!-- decorative line overlay -->
+      <svg class="squiggle" viewBox="0 0 560 180" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M10 90 C 60 10, 120 170, 180 90 S 300 10, 360 90 S 480 170, 550 90"
+              stroke="#fff" stroke-width="22" stroke-linecap="round" fill="none" opacity=".95"/>
+        <circle cx="60" cy="38" r="6" fill="var(--accent-deep)"/>
+        <circle cx="180" cy="90" r="6" fill="var(--accent-deep)"/>
+        <circle cx="300" cy="38" r="6" fill="var(--accent-deep)"/>
+        <circle cx="420" cy="90" r="6" fill="var(--accent-deep)"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="hero-meta">
+    <span>↳ Portfólio 2026</span>
+    <span>Ed. 07 / Outono</span>
+  </div>
+</section>
+
+<!-- ============================ GIANT NORITO ============================ -->
+<section class="giant">
+  <h2>Norito</h2>
+  <div class="under">
+    <span>— UI/UX · Produto Digital · Design de Sistemas</span>
+    <span>Baseado em São Paulo · Trabalhando global</span>
+  </div>
+</section>
+
+<!-- ============================ DARK CARD ============================ -->
+<section class="dark" data-screen-label="02 Bio">
+  <div class="dark-card">
+    <div class="dc-head">
+      <div class="dc-logo"><span class="mark"></span> Norito</div>
+      <div class="dc-menu"><span></span></div>
+    </div>
+
+    <div class="dc-left">
+      <div>
+        <span class="chip"><span class="pulse"></span> Disponível para novos projetos</span>
+        <h3 class="dc-title">UI/UX Designer<br/>baseado em<br/>São Paulo</h3>
+      </div>
+      <div class="dc-bottom">
+        <p class="dc-bio">
+          Oi, sou o Norito — designer de produto apaixonado por criar experiências
+          digitais que fluem e convertem. Seis anos desenhando para fintechs, SaaS
+          B2B e consumer apps.
+        </p>
+        <a class="btn-orange" href="#">Ver trabalhos <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <div class="dc-right">
+      <img class="dc-photo" src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=900&q=80&auto=format&fit=crop" alt=""/>
+      <div class="pf-chip"><span class="pulse" style="background:var(--accent);box-shadow:0 0 0 3px rgba(255,69,0,.22)"></span> Figma · Protopie · Framer</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ BIG NAME ============================ -->
+<section class="bigname">
+  <h1>Norito</h1>
+</section>
+
+<!-- ============================ LIGHT EDITORIAL ============================ -->
+<section class="light" data-screen-label="03 Sobre">
+  <div class="light-grid">
+    <div>
+      <p class="hey">Olá, sou o Norito,</p>
+      <h2 class="editorial">
+        um <span class="it">UI/UX</span><br/>
+        <span class="amp">&amp;</span> <span class="it">Product</span><br/>
+        Designer
+      </h2>
+      <p class="pitch">
+        Transformo ideias em produtos digitais que encantam — interfaces pensadas
+        para engajar, converter e durar. Foco em clareza, ritmo visual e
+        microinterações que parecem inevitáveis.
+      </p>
+      <a class="contact-cta" href="#">Fale comigo <span class="arrow">→</span></a>
+    </div>
+
+    <div class="ph-card">
+      <img class="ph-photo" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=900&q=80&auto=format&fit=crop" alt=""/>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">6<sup>+</sup></div><div class="lbl">Anos de experiência</div></div>
+      <div class="stat"><div class="num">120<sup>+</sup></div><div class="lbl">Projetos entregues</div></div>
+      <div class="stat"><div class="num"><sup>+</sup>98%</div><div class="lbl">Satisfação do cliente</div></div>
+      <div class="stat"><div class="num">32</div><div class="lbl">Clientes no mundo</div></div>
+    </div>
+  </div>
+
+  <div class="services">
+    <div class="svc"><h4>— UX Research</h4><p>Entrevistas, mapas de jornada e síntese que revelam o que realmente move o usuário.</p></div>
+    <div class="svc"><h4>— UI Design</h4><p>Interfaces limpas, ritmadas e escaláveis. Design systems que times de engenharia amam.</p></div>
+    <div class="svc"><h4>— Prototipagem</h4><p>Fluxos clicáveis de alta fidelidade em Figma e Protopie para validar antes de codar.</p></div>
+    <div class="svc"><h4>— Design Ops</h4><p>Estruturo bibliotecas, tokens e processos para sua equipe entregar mais rápido e com consistência.</p></div>
+  </div>
+</section>
+
+<!-- ============================ FOOTER ============================ -->
+<footer>
+  <div>
+    <div class="brand">Norito<br/>Tanaka.</div>
+    <small>Disponível para projetos a partir de junho de 2026. Fintechs, SaaS e produtos consumer preferenciais.</small>
+  </div>
+  <div>
+    <h5>Navegação</h5>
+    <ul><li>Trabalhos</li><li>Sobre</li><li>Processo</li><li>Contato</li></ul>
+  </div>
+  <div>
+    <h5>Social</h5>
+    <ul><li>Dribbble</li><li>Behance</li><li>Read.cv</li><li>LinkedIn</li></ul>
+  </div>
+  <div>
+    <h5>Contato</h5>
+    <ul><li><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4c24250c22233e2538236228293f252b22">[email&#160;protected]</a></li><li>+55 11 9····-····</li><li>São Paulo — BR</li></ul>
+  </div>
+  <div class="colophon">
+    <span>© 2026 Norito Tanaka · Todos os direitos reservados</span>
+    <span>Última atualização · 04.2026</span>
+  </div>
+</footer>
+
+<!-- ============================ TWEAKS ============================ -->
+<div id="tweaks-panel">
+  <h6>Cor principal</h6>
+  <div class="swatches" id="swatches"></div>
+  <div class="cp-row">
+    <input type="color" id="cp" />
+    <code id="cpval">#FF4500</code>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js" defer></script><script>
+  // Apply initial tweak
+  const root = document.documentElement;
+  function setAccent(hex){
+    root.style.setProperty('--accent', hex);
+    // derive deep shade by darkening
+    root.style.setProperty('--accent-deep', shade(hex, -55));
+    document.getElementById('cpval').textContent = hex.toUpperCase();
+    document.getElementById('cp').value = hex;
+    document.querySelectorAll('.sw').forEach(s => s.classList.toggle('active', s.dataset.c.toLowerCase() === hex.toLowerCase()));
+    TWEAKS.accent = hex;
+    try{
+      window.parent.postMessage({type:'__edit_mode_set_keys', edits:{accent: hex}}, '*');
+    }catch(e){}
+  }
+  function shade(hex, amt){
+    const n = parseInt(hex.slice(1),16);
+    let r=(n>>16)+amt, g=((n>>8)&0xff)+amt, b=(n&0xff)+amt;
+    r=Math.max(0,Math.min(255,r));g=Math.max(0,Math.min(255,g));b=Math.max(0,Math.min(255,b));
+    return '#'+((r<<16)|(g<<8)|b).toString(16).padStart(6,'0');
+  }
+  setAccent(TWEAKS.accent || '#FF4500');
+
+  const SWATCHES = ['#FF4500','#E63946','#F77F00','#C6FF3D','#0F1A2E','#D97757','#1a1a1a'];
+  const swContainer = document.getElementById('swatches');
+  SWATCHES.forEach(c=>{
+    const b=document.createElement('button');
+    b.className='sw';b.style.background=c;b.dataset.c=c;
+    b.onclick=()=>setAccent(c);
+    swContainer.appendChild(b);
+  });
+  document.getElementById('cp').addEventListener('input', e => setAccent(e.target.value));
+
+  // Edit mode protocol — register listener FIRST
+  window.addEventListener('message', (e)=>{
+    const t = e.data && e.data.type;
+    if(t === '__activate_edit_mode') document.getElementById('tweaks-panel').classList.add('open');
+    if(t === '__deactivate_edit_mode') document.getElementById('tweaks-panel').classList.remove('open');
+  });
+  // Then announce
+  try{ window.parent.postMessage({type:'__edit_mode_available'}, '*'); }catch(e){}
+</script>
+</body>
+</html>
